@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generator Emoji</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 20px;
+}
+#output {
+    font-size: 30px;
+    margin-top: 20px;
+    word-wrap: break-word;
+}
+input, button {
+    padding: 10px;
+    margin: 5px;
+}
+</style>
+</head>
+<body>
+
+<h2>Generator Emoji</h2>
+
+<select id="emoji">
+    <option>😀</option>
+    <option>🔥</option>
+    <option>❤️</option>
+    <option>👍</option>
+    <option>🎉</option>
+</select>
+
+<input type="number" id="jumlah" value="100" min="1" max="10000">
+
+<button onclick="generateEmoji()">Buat</button>
+
+<div id="output"></div>
+
+<script>
+function generateEmoji() {
+    const emoji = document.getElementById("emoji").value;
+    const jumlah = parseInt(document.getElementById("jumlah").value);
+
+    document.getElementById("output").textContent =
+        emoji.repeat(jumlah);
+}
+</script>
+
+</body>
+</html>
